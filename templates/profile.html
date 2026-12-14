@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Your Profile - Movie Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h2>Your Profile</h2>
+        <a href="{{ url_for('home', user_id=user_id) }}" class="back-link">Back to Home</a>
+    </div>
+
+    <div class="profile-card card">
+        <form method="post" class="profile-form">
+            <div class="form-group">
+                <label>First Name</label>
+                <input type="text" name="name" value="{{ profile.name }}" placeholder="Enter your first name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" name="last_name" value="{{ profile.last_name or '' }}" placeholder="Enter your last name">
+            </div>
+
+            <div class="form-group">
+                <label>Age</label>
+                <input type="number" name="age" value="{{ profile.age or '' }}" placeholder="Enter your age">
+            </div>
+
+            <div class="form-group">
+                <label>Favorite Genre</label>
+                <input type="text" name="favorite_genre" value="{{ profile.favorite_genre or '' }}" placeholder="e.g., Action, Comedy, Drama">
+            </div>
+
+            <div class="form-group">
+                <label>Favorite Movie</label>
+                <input type="text" name="favorite_movie" value="{{ profile.favorite_movie or '' }}" placeholder="Enter your favorite movie">
+            </div>
+
+            <button class="profile-submit-btn" type="submit">Save Profile</button>
+        </form>
+    </div>
+
+</div>
+</body>
+</html>

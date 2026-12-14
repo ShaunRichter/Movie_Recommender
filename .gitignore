@@ -1,0 +1,22 @@
+# Database credentials
+/credentials.txt
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+
+# Local Python environments
+.venv/
+venv/
+env/
+
+# Local environment variables and Flask instance data
+.env
+.env.*
+!.env.example
+/instance/
+
+# Logs and OS-generated files
+*.log
+.DS_Store
+Thumbs.db

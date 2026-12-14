@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h2>🎬 Welcome, {{ name }}!</h2>
+        <div>
+            <a href="{{ url_for('profile', user_id=user_id) }}" class="profile-btn">Profile</a>
+            <a href="{{ url_for('login') }}" class="logout-btn">Logout</a>
+        </div>
+    </div>
+
+    <div class="dashboard">
+
+        <div class="left-column">
+            <div class="card">
+                <h3>Search Movies</h3>
+                <form class="search-box" action="{{ url_for('search') }}" method="get">
+                    <input type="hidden" name="user_id" value="{{ user_id }}">
+                    <input type="text" name="q" placeholder="Search by title..." required>
+                    <button type="submit">Search</button>
+                </form>
+                {% if search_results is defined %}
+                <a href="{{ url_for('home', user_id=user_id) }}" class="back-btn">
+                    ← Back to Rated Movies
+                </a>
+                {% endif %}
+            </div>
+
+            <div class="card">
+                <h3>Recommended for You</h3>
+
+                {% if recommendations %}
+                    {% for movie_id, title, genres, score in recommendations %}
+                    <div class="movie">
+                        <div class="movie-info">
+                            <div class="movie-title">
+                                {{ loop.index }}. {{ title }}
+                            </div>
+                            <div class="movie-meta">
+                               {{ genres }}<br>
+                                Score: {{ "%.3f"|format(score) }}
+                            </div>
+                        </div>
+
+                        <form action="{{ url_for('rate_movie') }}" method="post">
+                            <input type="hidden" name="user_id" value="{{ user_id }}">
+                            <input type="hidden" name="movie_id" value="{{ movie_id }}">
+
+                            <div class="star-rating">
+                                {% for i in range(5, 0, -1) %}
+                                <input type="radio"
+                                       id="rec-star{{ i }}-{{ movie_id }}"
+                                       name="rating"
+                                       value="{{ i }}"
+                                       required>
+                                <label for="rec-star{{ i }}-{{ movie_id }}">★</label>
+                                {% endfor %}
+                            </div>
+
+                            <button class="submit-btn" type="submit">Rate</button>
+                        </form>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <p>Rate some movies to get personalized recommendations!</p>
+                    </div>
+                {% endif %}
+            </div>
+
+        </div>
+
+        <div class="card scroll-box">
+
+            {% if search_results is defined %}
+                <h3>Search Results</h3>
+
+                {% if search_results %}
+                    {% for movie in search_results %}
+                    <div class="movie">
+                        <div class="movie-info">
+                            <div class="movie-title">{{ movie.title }}</div>
+                            <div class="movie-meta">
+                                {{ movie.genres }}<br>
+                                Avg ⭐ {{ movie.avg_rating }}
+                            </div>
+                        </div>
+
+                        {% if movie.seen %}
+                            <span class="badge seen">Seen ⭐ {{ movie.user_rating }}</span>
+                        {% else %}
+                            <span class="badge unseen">Not seen</span>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <p>No results found.</p>
+                    </div>
+                {% endif %}
+
+            {% else %}
+                <h3>Your Rated Movies</h3>
+
+                {% if rated_movies %}
+                    {% for movie in rated_movies %}
+                    <div class="movie">
+                        <div class="movie-info">
+                            <div class="movie-title">{{ movie.title }}</div>
+                            <div class="movie-meta">
+                                {{ movie.genres }}<br>
+                                Your rating: ⭐ {{ movie.rating }}
+                            </div>
+                        </div>
+                        <span class="badge seen">Rated ⭐ {{ movie.rating }}</span>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="empty-state">
+                        <p>You haven't rated any movies yet. Start rating to see them here!</p>
+                    </div>
+                {% endif %}
+            {% endif %}
+
+        </div>
+
+    </div>
+</div>
+</body>
+</html>
